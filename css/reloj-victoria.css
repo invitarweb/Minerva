@@ -1,0 +1,510 @@
+/* =========================================================
+   MARK: RELOJ VICTORIA - Antiguo floral
+   Uso recomendado: XV elegante, vintage romántico, jardín formal.
+   Compatible con: .count-section, .countdown, .count-box y reloj-base.js.
+   No depende de: Yosanny ni ningún demo específico.
+   ========================================================= */
+
+/* MARK: RELOJ VICTORIA - Variables */
+.count-section.reloj-victoria {
+  --rv-bg: var(--reloj-bg, #fff7ec);
+  --rv-face: var(--reloj-face, #fffdf8);
+  --rv-ink: var(--reloj-ink, #57404b);
+  --rv-muted: var(--reloj-muted, #856d72);
+  --rv-gold: var(--reloj-accent, #c89f58);
+  --rv-gold-soft: var(--reloj-accent-soft, #f2d793);
+  --rv-rose: var(--reloj-rose, #c98296);
+  --rv-leaf: var(--reloj-leaf, #8f9b75);
+  --rv-line: var(--reloj-line, rgba(200, 159, 88, 0.48));
+  --rv-shadow: 0 30px 80px rgba(86, 58, 47, 0.22);
+  --rv-clock-size: clamp(300px, 58vw, 468px);
+  --rv-clock-y: clamp(78px, 10vw, 112px);
+  --rv-box-size: clamp(72px, 14vw, 104px);
+  --rv-stage-height: calc(var(--rv-clock-y) + var(--rv-clock-size) + clamp(140px, 20vw, 210px));
+  --reloj-min-height-desktop: 780px;
+  --reloj-min-height-mobile: 660px;
+}
+
+/* MARK: RELOJ VICTORIA - Imágenes editables desde JSON */
+.count-section.reloj-victoria {
+  --rv-img-flor-top: none;
+  --rv-img-flor-left: none;
+  --rv-img-flor-right: none;
+  --rv-img-flor-bottom: none;
+  --rv-img-ornamento: none;
+  --rv-img-marco: none;
+}
+
+/* MARK: RELOJ VICTORIA - Contenedor principal */
+.count-section.reloj-victoria {
+  position: relative;
+  overflow: hidden;
+  width: min(100% - 24px, 820px);
+  min-height: var(--reloj-min-height-desktop, 780px);
+  margin-inline: auto;
+  padding: clamp(34px, 6vw, 60px) clamp(12px, 4vw, 34px) clamp(28px, 4vw, 46px);
+  color: var(--rv-ink, #57404b);
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.9), transparent 34%),
+    radial-gradient(circle at 18% 18%, rgba(201, 130, 150, 0.16), transparent 24%),
+    radial-gradient(circle at 84% 78%, rgba(143, 155, 117, 0.16), transparent 25%),
+    linear-gradient(180deg, rgba(255, 250, 241, 0.96), rgba(246, 230, 214, 0.78)),
+    var(--rv-bg, #fff7ec);
+  border: 1px solid rgba(200, 159, 88, 0.26);
+  border-radius: clamp(28px, 5vw, 48px);
+  box-shadow: var(--rv-shadow, 0 30px 80px rgba(86, 58, 47, 0.22));
+  isolation: isolate;
+}
+
+.count-section.reloj-victoria::before,
+.count-section.reloj-victoria::after {
+  content: "";
+  position: absolute;
+  inset: clamp(12px, 3vw, 24px);
+  z-index: 0;
+  border: 1px solid rgba(200, 159, 88, 0.22);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.count-section.reloj-victoria::after {
+  inset: clamp(20px, 4vw, 38px);
+  border-style: dashed;
+  opacity: 0.52;
+}
+
+/* MARK: RELOJ VICTORIA - Título */
+.count-section.reloj-victoria .eyebrow {
+  position: relative;
+  z-index: 4;
+  margin: 0 auto clamp(8px, 2vw, 16px);
+  color: var(--rv-rose, #c98296);
+  font-family: var(--font-subtitulos, Georgia, serif);
+  font-size: clamp(0.78rem, 2.2vw, 0.98rem);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* MARK: RELOJ VICTORIA - Escenario ornamental */
+.count-section.reloj-victoria .rv-clock-stage {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 740px);
+  height: var(--rv-stage-height, 780px);
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.count-section.reloj-victoria .rv-clock-stage::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(var(--rv-clock-y, 100px) + var(--rv-clock-size, 420px) * 0.12);
+  z-index: 1;
+  width: calc(var(--rv-clock-size, 420px) * 0.78);
+  height: calc(var(--rv-clock-size, 420px) * 1.06);
+  border-radius: 50% 50% 44% 44%;
+  background:
+    linear-gradient(90deg, transparent 49%, rgba(141, 103, 47, 0.24) 49% 51%, transparent 51%),
+    radial-gradient(ellipse at 50% 0, rgba(255, 255, 255, 0.62), transparent 66%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* MARK: RELOJ VICTORIA - Flores desde Assets */
+.count-section.reloj-victoria .rv-img {
+  position: absolute;
+  z-index: 3;
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  pointer-events: none;
+}
+
+.count-section.reloj-victoria .rv-img--top {
+  left: 50%;
+  top: 0;
+  width: min(104%, 760px);
+  height: clamp(116px, 17vw, 170px);
+  background-image: var(--rv-img-flor-top, none);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 14px 18px rgba(86, 58, 47, 0.12));
+}
+
+.count-section.reloj-victoria .rv-img--left,
+.count-section.reloj-victoria .rv-img--right {
+  top: clamp(130px, 17vw, 178px);
+  width: clamp(76px, 15vw, 128px);
+  height: clamp(248px, 39vw, 380px);
+  opacity: 0.92;
+  filter: drop-shadow(0 12px 16px rgba(86, 58, 47, 0.12));
+}
+
+.count-section.reloj-victoria .rv-img--left {
+  left: max(-12px, 1vw);
+  background-image: var(--rv-img-flor-left, none);
+  background-position: left center;
+}
+
+.count-section.reloj-victoria .rv-img--right {
+  right: max(-12px, 1vw);
+  background-image: var(--rv-img-flor-right, none);
+  background-position: right center;
+}
+
+.count-section.reloj-victoria .rv-img--bottom {
+  left: 50%;
+  bottom: clamp(0px, 2vw, 18px);
+  width: min(96%, 650px);
+  height: clamp(128px, 18vw, 188px);
+  background-image: var(--rv-img-flor-bottom, none);
+  background-position: center bottom;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 -8px 16px rgba(86, 58, 47, 0.1));
+}
+
+.count-section.reloj-victoria .rv-img--ornamento {
+  left: 50%;
+  top: clamp(58px, 8vw, 88px);
+  width: clamp(154px, 28vw, 260px);
+  height: clamp(68px, 9vw, 108px);
+  background-image: var(--rv-img-ornamento, none);
+  opacity: 0.9;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 7px 10px rgba(124, 83, 35, 0.14));
+}
+
+/* MARK: RELOJ VICTORIA - Marco antiguo */
+.count-section.reloj-victoria .rv-img--frame {
+  left: 50%;
+  top: var(--rv-clock-y, 100px);
+  z-index: 5;
+  width: var(--rv-clock-size, 420px);
+  height: var(--rv-clock-size, 420px);
+  background-image: var(--rv-img-marco, none);
+  background-size: 108% 108%;
+  opacity: 0.16;
+  transform: translateX(-50%);
+  mix-blend-mode: multiply;
+}
+
+.count-section.reloj-victoria .countdown {
+  position: absolute;
+  left: 50%;
+  top: var(--rv-clock-y, 100px);
+  z-index: 4;
+  display: block;
+  width: var(--rv-clock-size, 420px);
+  aspect-ratio: 1;
+  margin: 0;
+  overflow: visible;
+  border: 2px solid rgba(200, 159, 88, 0.7);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, var(--rv-face, #fffdf8) 0 51%, transparent 52%),
+    repeating-conic-gradient(from 0deg, rgba(113, 82, 51, 0.38) 0deg 1deg, transparent 1deg 30deg),
+    conic-gradient(from 18deg, #f1d486, var(--rv-gold, #c89f58), #fff2bf, var(--rv-gold, #c89f58), #f1d486);
+  box-shadow:
+    inset 0 0 0 clamp(9px, 2vw, 16px) rgba(255, 255, 255, 0.72),
+    inset 0 0 0 clamp(14px, 3vw, 24px) rgba(200, 159, 88, 0.16),
+    0 22px 48px rgba(88, 62, 45, 0.22);
+  transform: translateX(-50%);
+}
+
+.count-section.reloj-victoria .countdown::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  z-index: 0;
+  border: 1px solid rgba(200, 159, 88, 0.34);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.58), transparent 34%),
+    repeating-conic-gradient(from 0deg, transparent 0 28deg, rgba(86, 64, 75, 0.3) 28deg 30deg);
+  pointer-events: none;
+}
+
+.count-section.reloj-victoria .countdown::after {
+  content: "";
+  position: absolute;
+  inset: -4.5%;
+  z-index: 2;
+  border: clamp(5px, 1vw, 9px) double rgba(200, 159, 88, 0.46);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* MARK: RELOJ VICTORIA - Tarjetas de tiempo */
+.count-section.reloj-victoria .count-box {
+  position: absolute;
+  z-index: 6;
+  display: grid;
+  width: var(--rv-box-size, 96px);
+  height: var(--rv-box-size, 96px);
+  place-content: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 22%, #fff, #fff9ef 58%, #efd7c8 100%);
+  box-shadow:
+    0 14px 28px rgba(91, 69, 80, 0.18),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.48),
+    inset 0 0 0 7px rgba(200, 159, 88, 0.12);
+}
+
+.count-section.reloj-victoria .count-box:nth-child(1) {
+  left: 50%;
+  top: 12%;
+  transform: translate(-50%, -50%);
+}
+
+.count-section.reloj-victoria .count-box:nth-child(2) {
+  right: 12%;
+  top: 50%;
+  transform: translate(50%, -50%);
+}
+
+.count-section.reloj-victoria .count-box:nth-child(3) {
+  left: 50%;
+  bottom: 12%;
+  transform: translate(-50%, 50%);
+}
+
+.count-section.reloj-victoria .count-box:nth-child(4) {
+  left: 12%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* MARK: RELOJ VICTORIA - Números */
+.count-section.reloj-victoria .count-box strong {
+  display: block;
+  color: var(--rv-rose, #c98296);
+  font-family: var(--font-numeros, Georgia, serif);
+  font-size: clamp(1.35rem, 4.6vw, 2.28rem);
+  font-weight: 700;
+  line-height: 0.92;
+}
+
+/* MARK: RELOJ VICTORIA - Etiquetas */
+.count-section.reloj-victoria .count-box span {
+  display: block;
+  color: var(--rv-ink, #57404b);
+  font-family: var(--font-body, system-ui, sans-serif);
+  font-size: clamp(0.5rem, 1.3vw, 0.62rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* MARK: RELOJ VICTORIA - Manecillas animadas */
+.count-section.reloj-victoria .rv-clock-hands {
+  position: absolute;
+  left: 50%;
+  top: var(--rv-clock-y, 100px);
+  z-index: 7;
+  width: var(--rv-clock-size, 420px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.count-section.reloj-victoria .rv-hand {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(3px, 0.8vw, 6px);
+  border-radius: 999px;
+  transform: translate(-50%, -100%) rotate(0deg);
+  transform-origin: 50% 100%;
+}
+
+.count-section.reloj-victoria .rv-hand--hour {
+  height: 21%;
+  background: linear-gradient(180deg, #9b6f2c, var(--rv-gold-soft, #f2d793), #8d6327);
+  animation: rv-victoria-hour 43200s linear infinite;
+}
+
+.count-section.reloj-victoria .rv-hand--minute {
+  height: 29%;
+  width: clamp(2px, 0.55vw, 4px);
+  background: linear-gradient(180deg, #7e5923, #f8dfa1, #7e5923);
+  animation: rv-victoria-minute 3600s linear infinite;
+}
+
+.count-section.reloj-victoria .rv-hand--second {
+  height: 33%;
+  width: 1px;
+  background: var(--rv-rose, #c98296);
+  box-shadow: 0 0 8px rgba(201, 130, 150, 0.42);
+  animation: rv-victoria-second 60s steps(60) infinite;
+}
+
+.count-section.reloj-victoria .rv-hand-center {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(14px, 3.2vw, 22px);
+  height: clamp(14px, 3.2vw, 22px);
+  border: 3px solid rgba(255, 252, 244, 0.86);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7d0, var(--rv-gold, #c89f58));
+  box-shadow: 0 0 0 3px rgba(200, 159, 88, 0.2), 0 8px 14px rgba(91, 69, 80, 0.18);
+  transform: translate(-50%, -50%);
+}
+
+/* MARK: RELOJ VICTORIA - Péndulo */
+.count-section.reloj-victoria .rv-pendulo {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--rv-clock-y, 100px) + var(--rv-clock-size, 420px) - 6px);
+  z-index: 2;
+  width: clamp(76px, 12vw, 112px);
+  height: clamp(144px, 19vw, 202px);
+  transform: translateX(-50%) rotate(-5deg);
+  transform-origin: 50% 8px;
+  animation: rv-victoria-pendulo 3.2s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.count-section.reloj-victoria .rv-pendulo::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 70%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(200, 159, 88, 0.88), rgba(200, 159, 88, 0.24));
+  transform: translateX(-50%);
+}
+
+.count-section.reloj-victoria .rv-pendulo::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: clamp(48px, 9vw, 72px);
+  height: clamp(48px, 9vw, 72px);
+  border: 2px solid rgba(255, 255, 255, 0.82);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 40% 30%, #fff7d6, transparent 24%),
+    radial-gradient(circle, var(--rv-gold-soft, #f2d793), var(--rv-gold, #c89f58) 72%);
+  box-shadow:
+    inset 0 0 0 6px rgba(255, 255, 255, 0.18),
+    0 16px 24px rgba(92, 67, 44, 0.18);
+  transform: translateX(-50%);
+}
+
+/* MARK: RELOJ VICTORIA - Botón calendario */
+.count-section.reloj-victoria .text-button {
+  position: relative;
+  z-index: 5;
+  margin-top: clamp(8px, 2vw, 18px);
+  padding: 12px 22px;
+  color: var(--rv-ink, #57404b);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid var(--rv-line, rgba(200, 159, 88, 0.48));
+  border-radius: 999px;
+  box-shadow: 0 14px 30px rgba(86, 58, 47, 0.12);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@keyframes rv-victoria-hour {
+  to { transform: translate(-50%, -100%) rotate(360deg); }
+}
+
+@keyframes rv-victoria-minute {
+  to { transform: translate(-50%, -100%) rotate(360deg); }
+}
+
+@keyframes rv-victoria-second {
+  to { transform: translate(-50%, -100%) rotate(360deg); }
+}
+
+@keyframes rv-victoria-pendulo {
+  to { transform: translateX(-50%) rotate(5deg); }
+}
+
+/* MARK: RELOJ VICTORIA - Responsive escritorio */
+@media (min-width: 980px) {
+  .count-section.reloj-victoria {
+    --rv-clock-size: 468px;
+  }
+}
+
+/* MARK: RELOJ VICTORIA - Responsive tablet */
+@media (max-width: 900px) {
+  .count-section.reloj-victoria {
+    width: min(100% - 20px, 640px);
+    --rv-clock-size: clamp(292px, 66vw, 400px);
+    --rv-box-size: clamp(68px, 17vw, 88px);
+  }
+
+  .count-section.reloj-victoria .rv-img--left,
+  .count-section.reloj-victoria .rv-img--right {
+    opacity: 0.78;
+  }
+}
+
+/* MARK: RELOJ VICTORIA - Responsive iPhone */
+@media (max-width: 640px) {
+  .count-section.reloj-victoria {
+    width: min(100% - 16px, 420px);
+    min-height: var(--reloj-min-height-mobile, 660px);
+    padding: 30px 10px calc(28px + env(safe-area-inset-bottom, 0px));
+    --rv-clock-size: min(74vw, 300px);
+    --rv-clock-y: 82px;
+    --rv-box-size: clamp(58px, 17vw, 72px);
+  }
+
+  .count-section.reloj-victoria .eyebrow {
+    letter-spacing: 0.16em;
+  }
+
+  .count-section.reloj-victoria .rv-img--top {
+    height: 100px;
+    width: 118%;
+  }
+
+  .count-section.reloj-victoria .rv-img--left,
+  .count-section.reloj-victoria .rv-img--right {
+    top: 138px;
+    width: 72px;
+    height: 250px;
+    opacity: 0.5;
+  }
+
+  .count-section.reloj-victoria .rv-img--bottom {
+    height: 116px;
+    width: 118%;
+  }
+
+  .count-section.reloj-victoria .rv-img--ornamento {
+    top: 58px;
+    width: 150px;
+  }
+
+  .count-section.reloj-victoria .count-box span {
+    font-size: 0.48rem;
+    letter-spacing: 0.06em;
+  }
+
+  .count-section.reloj-victoria .rv-pendulo {
+    height: 138px;
+  }
+}
+
+@media (max-width: 380px) {
+  .count-section.reloj-victoria {
+    --rv-clock-size: min(72vw, 272px);
+    --rv-box-size: 58px;
+  }
+}

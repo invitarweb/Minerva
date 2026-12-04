@@ -1,0 +1,50 @@
+.swatch-group > div > .swatch-item {
+  box-sizing: border-box;
+  display: inline-flex;
+  /* MARK: NOMBRES LARGOS - mínimo 60 px como antes; solo crece (hasta 100 px)
+     si el nombre no cabe, para que "Champagne" no se parta en "Champag/ne". */
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 60px;
+  max-width: 100px;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.swatch-group > div > .swatch-item > i {
+  display: block;
+  flex: none;
+  margin-inline: auto;
+}
+
+.swatch-group > div > .swatch-item > .swatch-name {
+  display: block;
+  max-width: 100%;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+
+.reserved-explanation {
+  margin: 12px auto 0;
+  max-width: 32ch;
+  color: inherit;
+  font-size: clamp(13px, 3.4vw, 15px);
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.swatches.reserved > .reserved-explanation,
+.dress-palette > .reserved-explanation {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: none;
+  padding-inline: 12px;
+}

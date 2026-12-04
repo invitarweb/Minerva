@@ -1,0 +1,48 @@
+/* Botón de música compartido por Leti y sus variantes, excepto E Bosque. */
+body.model-leti .float-actions {
+  position: fixed;
+  top: auto;
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  left: auto;
+  z-index: 70;
+  opacity: 1;
+  pointer-events: none;
+}
+
+body.model-leti #music-toggle:not([hidden]) {
+  width: 58px;
+  min-width: 58px;
+  height: 58px;
+  min-height: 58px;
+  padding: 5px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  background: rgba(21, 12, 35, 0.96);
+  box-shadow: 0 0 0 3px rgba(17, 9, 31, 0.4), 0 9px 22px rgba(0, 0, 0, 0.42);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+body.model-leti #music-toggle img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: none;
+  opacity: 1;
+}
+
+body.model-leti #music-toggle img[src*="/Assets/XV/BTS/"] {
+  width: 46px;
+  height: 46px;
+}
+
+body.model-leti #music-toggle.is-playing {
+  box-shadow: 0 0 0 3px rgba(17, 9, 31, 0.4), 0 0 18px rgba(190, 114, 235, 0.72);
+}
+
+body.model-leti #music-toggle:focus-visible {
+  outline: 3px solid #e6b6ff;
+  outline-offset: 3px;
+}
