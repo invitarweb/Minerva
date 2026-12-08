@@ -2225,7 +2225,7 @@ body.model-leti .count-section.reloj-victoria .rv-pendulo::after {
     order: 2;
     width: 100%;
     margin: 0;
-    font-size: clamp(4rem, 18vw, 5.6rem);
+    font-size: clamp(1rem, 15vw, 5.6rem);
   }
 
   .hero-copy {
